@@ -3,17 +3,17 @@
   "baseline": "01316e1099c60976353ebc6db91a69d83bcfd807",
   "items": {
     "skill:packages/lib/skills/configure-requests/SKILL.md": {
-      "fingerprint": "3128103dadc423ef8d1bdb092f22916a98aa3d034183908e1747c4eb907032b9",
+      "fingerprint": "fb535b92188c60aac8daafacf68cafbdcf25817eac1df413d85de779ec3bec59",
       "snapshot": {
         "MIGRATION_GUIDE.md": "94a7af949f00c7f5acbe91e6e3307d03273ca778d7e9a305e30ea4f64dbdcc5b",
         "packages/lib/package.json": "0c0863a3d219ebf54932922673526fb73c0f6109382287d3e83601d701106f39",
-        "packages/lib/skills/configure-requests/SKILL.md": "52c705f387ddace04da55ba7095c346fa9e823bf8145e4c0a66383ba100705e4",
+        "packages/lib/skills/configure-requests/SKILL.md": "ca3420c4bab3ef1843a0f6638afa267a8d1f3b400a36f80d7fa50c6a7ece1f20",
         "packages/lib/skills/configure-requests/references/axios-differences.md": "c1ce9978066ae8e7bbe805ce0accf23544d1f15076d18975597a2a17bfa5ae4f",
         "packages/lib/skills/configure-requests/references/plugins.md": "8495db229525f29cce7d635cd83a2386ac31e88953038b6307671b2b7c55c529",
         "packages/lib/src/index.ts": "39264439a2f273bd4c9479a29a9a1435b421f06bdf846d87d3f685311db947ea",
         "packages/lib/src/lib/adapters/fetch.ts": "848ec208d3351257d9e04215441c42e5ede8fa4ea2cccb674e990c9f8d540872",
         "packages/lib/src/lib/core/Faxios.ts": "189c1330e4c53e434d32a4493a889811dc611b4d0e0dfdcc15c07c41da4210e5",
-        "packages/lib/src/lib/core/FaxiosError.ts": "2c179b2c7768477345905a5ac770cbdf8b990a862fed3cc6163d765b7523c3ca",
+        "packages/lib/src/lib/core/FaxiosError.ts": "5afec48a13356d047d9c85671f900222a585e925dfd27fa020208345fd5b33c2",
         "packages/lib/src/lib/core/assertRequestConfig.ts": "6cb679260d7a88b4794c312b241153336ad0befa4e51916329344c5244d21597",
         "packages/lib/src/lib/core/assertSignal.ts": "1198024df3bef8e27aca705897c1d9018f6399ede2bb7d4bcb46988861965da5",
         "packages/lib/src/lib/core/assertTimeout.ts": "f8204e9b0180dc9a720a003b86b01b95b9daa2ea937b8792ceec0cabf8f096ca",
@@ -39,35 +39,38 @@
         "packages/tests/unit/api.test.ts": "e895f8c953242d78cbf3eb2a685b2f9ac6808e6c28f4165a0b29e2dea5dc772f",
         "packages/tests/unit/core/middleware.test.ts": "7b6fb604430261300a961aefa510303118e1a8715a41c35d69ddfd45bb8ccaf1",
         "packages/tests/unit/plugins/authBearer.test.ts": "676015494660fe61f56303b21b93cafb78d9ef31e1e1c6210d1cc1a9fc0e86f2",
-        "packages/tests/unit/plugins/authenticate.test.ts": "a2742facd045d41c7339bf5351f0303f69a15a75ae0c6d24d59b8390dc6da151",
+        "packages/tests/unit/plugins/authenticate.test.ts": "2ece09f89332719cecc9e077f224b1d2561bc71dae449d7c2740411c89d80df0",
         "packages/tests/unit/plugins/definePlugin.test.ts": "de5d30507b752dd6ca024b23ba8b5b3afe791fb648c97a21614e0c387475cfbd",
         "packages/tests/unit/plugins/forwardTo.test.ts": "8b8f932b9bbb2efc923fc58234917b4cd8f8a2310b33c67f2e4f9791db6b105a",
         "packages/tests/unit/plugins/refreshAuth.test.ts": "7ee5de6d81fbe4cd89c52121d6f198d445ab777ac66df7097af6ace297c50b27",
         "packages/tests/unit/plugins/retry.test.ts": "c488edba29d2771b27df54f4dd800bb1d0171e0cd7e88be6ad7834d69428d1fb",
         "packages/tests/unit/plugins/timing.test.ts": "ef659a9760dbdbcb791add3d877c1cd768172c5bf2b45a1ee5b13d7928a76712"
       },
-      "head": "ad56573da528acfac2466d6a051bb71c582895bf",
-      "outcome": "no-change",
-      "reason": "plugins.md blocks get the no-check fence word only (Intent 0.5.6 maps package subpaths to src/* and cannot resolve the plugin exports); test:docs-examples still type-checks and runs them. package.json loses the unused #src/*.ts imports entry. No guidance text changed",
+      "head": "2b7e28fab602186554a7c2471482cc6d84085d4e",
+      "outcome": "updated",
+      "reason": "The error.toJSON() guidance now says a query parameter a redact key names is masked in url, baseURL, message, stack and cause messages, matching the FaxiosError.ts change; the paragraph was tightened to keep the 500-line limit",
       "evidence": [
-        "pnpm exec intent maintainer check passes (Validated 1 skill files); pnpm test:docs-examples 227 passed; pnpm lint and pnpm lint:knip pass"
+        "pnpm check passes (lint, knip, docs:sync:check, run-tests.sh: unit 1581 passed, browser, ESM/Deno/Bun smoke and module suites; test:docs-examples 227 passed; docs:build)",
+        "new unit tests: authenticate.test.ts masks query credentials in the error text of a failed fetch that names the URL; FaxiosError.test.ts message/stack/cause/url masking, unlisted names kept, linear-time scan",
+        "deno run against the built dist: a refused connection no longer puts the authenticate api_key value in message, stack or toJSON()",
+        "pnpm exec intent maintainer check passes; SKILL.md stays at 500 lines"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "4cb0900968ed63d9731edcd25bc56e810b8d0e814065bd778eda60ade08ac040",
+      "fingerprint": "ab6eba21d6d0948ddc93bad7a90b64413501677bdf9a1ea8150e74b16e137083",
       "snapshot": {
         "MIGRATION_GUIDE.md": "94a7af949f00c7f5acbe91e6e3307d03273ca778d7e9a305e30ea4f64dbdcc5b",
         "_artifacts/domain_map.yaml": "2ac8ac166b24e9f249f46d37d509214939b6a134f04f2950242714d1bbf541f3",
         "_artifacts/skill_spec.md": "5f66d1460a7b7a9d811b2bbe4c74f1a747d1edc2e263a213216d9450c037ace9",
         "_artifacts/skill_tree.yaml": "09ba38f000649699460af455ae05cb683fb28e7b6c2709df57783e9ee11bac1a",
         "packages/lib/package.json": "0c0863a3d219ebf54932922673526fb73c0f6109382287d3e83601d701106f39",
-        "packages/lib/skills/configure-requests/SKILL.md": "52c705f387ddace04da55ba7095c346fa9e823bf8145e4c0a66383ba100705e4",
+        "packages/lib/skills/configure-requests/SKILL.md": "ca3420c4bab3ef1843a0f6638afa267a8d1f3b400a36f80d7fa50c6a7ece1f20",
         "packages/lib/skills/configure-requests/references/axios-differences.md": "c1ce9978066ae8e7bbe805ce0accf23544d1f15076d18975597a2a17bfa5ae4f",
         "packages/lib/skills/configure-requests/references/plugins.md": "8495db229525f29cce7d635cd83a2386ac31e88953038b6307671b2b7c55c529",
         "packages/lib/src/index.ts": "39264439a2f273bd4c9479a29a9a1435b421f06bdf846d87d3f685311db947ea",
         "packages/lib/src/lib/adapters/fetch.ts": "848ec208d3351257d9e04215441c42e5ede8fa4ea2cccb674e990c9f8d540872",
         "packages/lib/src/lib/core/Faxios.ts": "189c1330e4c53e434d32a4493a889811dc611b4d0e0dfdcc15c07c41da4210e5",
-        "packages/lib/src/lib/core/FaxiosError.ts": "2c179b2c7768477345905a5ac770cbdf8b990a862fed3cc6163d765b7523c3ca",
+        "packages/lib/src/lib/core/FaxiosError.ts": "5afec48a13356d047d9c85671f900222a585e925dfd27fa020208345fd5b33c2",
         "packages/lib/src/lib/core/assertRequestConfig.ts": "6cb679260d7a88b4794c312b241153336ad0befa4e51916329344c5244d21597",
         "packages/lib/src/lib/core/assertSignal.ts": "1198024df3bef8e27aca705897c1d9018f6399ede2bb7d4bcb46988861965da5",
         "packages/lib/src/lib/core/assertTimeout.ts": "f8204e9b0180dc9a720a003b86b01b95b9daa2ea937b8792ceec0cabf8f096ca",
@@ -93,18 +96,21 @@
         "packages/tests/unit/api.test.ts": "e895f8c953242d78cbf3eb2a685b2f9ac6808e6c28f4165a0b29e2dea5dc772f",
         "packages/tests/unit/core/middleware.test.ts": "7b6fb604430261300a961aefa510303118e1a8715a41c35d69ddfd45bb8ccaf1",
         "packages/tests/unit/plugins/authBearer.test.ts": "676015494660fe61f56303b21b93cafb78d9ef31e1e1c6210d1cc1a9fc0e86f2",
-        "packages/tests/unit/plugins/authenticate.test.ts": "a2742facd045d41c7339bf5351f0303f69a15a75ae0c6d24d59b8390dc6da151",
+        "packages/tests/unit/plugins/authenticate.test.ts": "2ece09f89332719cecc9e077f224b1d2561bc71dae449d7c2740411c89d80df0",
         "packages/tests/unit/plugins/definePlugin.test.ts": "de5d30507b752dd6ca024b23ba8b5b3afe791fb648c97a21614e0c387475cfbd",
         "packages/tests/unit/plugins/forwardTo.test.ts": "8b8f932b9bbb2efc923fc58234917b4cd8f8a2310b33c67f2e4f9791db6b105a",
         "packages/tests/unit/plugins/refreshAuth.test.ts": "7ee5de6d81fbe4cd89c52121d6f198d445ab777ac66df7097af6ace297c50b27",
         "packages/tests/unit/plugins/retry.test.ts": "c488edba29d2771b27df54f4dd800bb1d0171e0cd7e88be6ad7834d69428d1fb",
         "packages/tests/unit/plugins/timing.test.ts": "ef659a9760dbdbcb791add3d877c1cd768172c5bf2b45a1ee5b13d7928a76712"
       },
-      "head": "ad56573da528acfac2466d6a051bb71c582895bf",
-      "outcome": "updated",
-      "reason": "skill_tree.yaml lists the skill reference files, which Intent 0.5.6 requires",
+      "head": "2b7e28fab602186554a7c2471482cc6d84085d4e",
+      "outcome": "no-change",
+      "reason": "A bug fix inside the existing error-handling and authenticate guidance: no new skill, task or failure mode, and domain_map already says authenticate adds query names to redact, which this fix now honours in error text",
       "evidence": [
-        "pnpm exec intent maintainer check passes (Validated 1 skill files); pnpm test:docs-examples 227 passed; pnpm lint and pnpm lint:knip pass"
+        "pnpm check passes (lint, knip, docs:sync:check, run-tests.sh: unit 1581 passed, browser, ESM/Deno/Bun smoke and module suites; test:docs-examples 227 passed; docs:build)",
+        "new unit tests: authenticate.test.ts masks query credentials in the error text of a failed fetch that names the URL; FaxiosError.test.ts message/stack/cause/url masking, unlisted names kept, linear-time scan",
+        "deno run against the built dist: a refused connection no longer puts the authenticate api_key value in message, stack or toJSON()",
+        "pnpm exec intent maintainer check passes; SKILL.md stays at 500 lines"
       ]
     },
     "source:PRE_RELEASE_CHANGELOG.md": {
@@ -232,15 +238,17 @@
       ]
     },
     "source:packages/docs/pages/advanced/error-handling.md": {
-      "fingerprint": "864daad504ef39ce67e89856504c906f56e529179ea047d4a228394b6abed062",
+      "fingerprint": "4c391b5d043d79a931fe7b8dd8e64e2f14a75fa49722a20803202427f3823bfc",
       "snapshot": {
-        "packages/docs/pages/advanced/error-handling.md": "cdf785597a39b4c2dbccf4fab0c0721f113af33f6fa5532f14d28d23eb465762"
+        "packages/docs/pages/advanced/error-handling.md": "5008f04077f7b7ea1e45ef02698d40137f9a870afda349aa16b72662951d9dbe"
       },
-      "head": "66b1330177fb0b0cc67a6d2926d89627e99f95b0",
-      "outcome": "updated",
-      "reason": "audit observations: docs, skill and sources updated",
+      "head": "2b7e28fab602186554a7c2471482cc6d84085d4e",
+      "outcome": "no-change",
+      "reason": "Docs page updated with the same masking rule the skill now states; the skill already points to error handling",
       "evidence": [
-        "Changed: packages/docs/pages/advanced/error-handling.md at 66b1330177fb0b0cc67a6d2926d89627e99f95b0"
+        "pnpm check passes (lint, knip, docs:sync:check, run-tests.sh: unit 1581 passed, browser, ESM/Deno/Bun smoke and module suites; test:docs-examples 227 passed; docs:build)",
+        "new unit tests: authenticate.test.ts masks query credentials in the error text of a failed fetch that names the URL; FaxiosError.test.ts message/stack/cause/url masking, unlisted names kept, linear-time scan",
+        "deno run against the built dist: a refused connection no longer puts the authenticate api_key value in message, stack or toJSON()"
       ]
     },
     "source:packages/docs/pages/advanced/headers.md": {
@@ -2193,15 +2201,17 @@
       ]
     },
     "source:packages/lib/src/lib/adapters/fetch-helpers.ts": {
-      "fingerprint": "6747614f0a06f2b7af430b31472b19f74a6279536e882830f93ceb06344bdbfb",
+      "fingerprint": "0e031ae3d302df094de28cc7df6e77f3ac730a3d5629a75421c359fdfabd1d3b",
       "snapshot": {
-        "packages/lib/src/lib/adapters/fetch-helpers.ts": "929a834428f2b95ae2344b0795086c27019bfa50b6fe69a5376dadabb53f540c"
+        "packages/lib/src/lib/adapters/fetch-helpers.ts": "f01554aa57306e759d3be0f135253313decdb1bc9d12b3058071d786b45e612a"
       },
-      "head": "fba7e018c121fe120baa6e3d377335e69a94b244",
+      "head": "2b7e28fab602186554a7c2471482cc6d84085d4e",
       "outcome": "no-change",
-      "reason": "re-review fixes: size limits rechecked after middleware, trackStream error factory, release push hardening, bump/migration text, type and regression tests; skill guidance unaffected",
+      "reason": "Network error messages mask redact-named query values; covered by the skill error.toJSON() bullet, no other guidance changes",
       "evidence": [
-        "Changed: packages/lib/src/lib/adapters/fetch-helpers.ts at fba7e018c121fe120baa6e3d377335e69a94b244"
+        "pnpm check passes (lint, knip, docs:sync:check, run-tests.sh: unit 1581 passed, browser, ESM/Deno/Bun smoke and module suites; test:docs-examples 227 passed; docs:build)",
+        "new unit tests: authenticate.test.ts masks query credentials in the error text of a failed fetch that names the URL; FaxiosError.test.ts message/stack/cause/url masking, unlisted names kept, linear-time scan",
+        "deno run against the built dist: a refused connection no longer puts the authenticate api_key value in message, stack or toJSON()"
       ]
     },
     "source:packages/lib/src/lib/cancel/CanceledError.ts": {
@@ -2747,15 +2757,17 @@
       ]
     },
     "source:packages/tests/unit/core/FaxiosError.test.ts": {
-      "fingerprint": "b6f2fc60daca482e29f572e05c9d899a2835b0486470718f70afad1bb5439db9",
+      "fingerprint": "eaa9809f15338d05508f70fdd05d1c88e31e9298b7c9eb9fba4fe863693db01d",
       "snapshot": {
-        "packages/tests/unit/core/FaxiosError.test.ts": "92fc25008d985d1d5e4b679698c037506555b33339c631ab25ee02ef782acd28"
+        "packages/tests/unit/core/FaxiosError.test.ts": "30116dcbb06b1f6e7b417841150cd90b4c4ecd8c40f7d5b1ff9a609e314c7b69"
       },
-      "head": "66b1330177fb0b0cc67a6d2926d89627e99f95b0",
-      "outcome": "updated",
-      "reason": "audit observations: docs, skill and sources updated",
+      "head": "2b7e28fab602186554a7c2471482cc6d84085d4e",
+      "outcome": "out-of-scope",
+      "reason": "Tests only",
       "evidence": [
-        "Changed: packages/tests/unit/core/FaxiosError.test.ts at 66b1330177fb0b0cc67a6d2926d89627e99f95b0"
+        "pnpm check passes (lint, knip, docs:sync:check, run-tests.sh: unit 1581 passed, browser, ESM/Deno/Bun smoke and module suites; test:docs-examples 227 passed; docs:build)",
+        "new unit tests: authenticate.test.ts masks query credentials in the error text of a failed fetch that names the URL; FaxiosError.test.ts message/stack/cause/url masking, unlisted names kept, linear-time scan",
+        "deno run against the built dist: a refused connection no longer puts the authenticate api_key value in message, stack or toJSON()"
       ]
     },
     "source:packages/tests/unit/core/buildFullPath.test.ts": {
@@ -8033,6 +8045,34 @@
       "reason": "Tooling only: dependency catalog bump, knip config, docs-examples tsconfig rename for typescript-eslint 8.74, empty bump file; no skill guidance",
       "evidence": [
         "pnpm exec intent maintainer check passes (Validated 1 skill files); pnpm test:docs-examples 227 passed; pnpm lint and pnpm lint:knip pass"
+      ]
+    },
+    "source:.bumpy/redact-query-in-error-text.md": {
+      "fingerprint": "5c84bb2c6d361e11f3da2fbf1ac9bf8d52566ddcc8c95ce5043d911278440289",
+      "snapshot": {
+        ".bumpy/redact-query-in-error-text.md": "0c2e39343ac8cacbfd969b16ef48e2ac8cbfc35414219a153b152f76a6cc4833"
+      },
+      "head": "2b7e28fab602186554a7c2471482cc6d84085d4e",
+      "outcome": "out-of-scope",
+      "reason": "Bump file: release metadata, not skill guidance",
+      "evidence": [
+        "pnpm check passes (lint, knip, docs:sync:check, run-tests.sh: unit 1581 passed, browser, ESM/Deno/Bun smoke and module suites; test:docs-examples 227 passed; docs:build)",
+        "new unit tests: authenticate.test.ts masks query credentials in the error text of a failed fetch that names the URL; FaxiosError.test.ts message/stack/cause/url masking, unlisted names kept, linear-time scan",
+        "deno run against the built dist: a refused connection no longer puts the authenticate api_key value in message, stack or toJSON()"
+      ]
+    },
+    "source:packages/lib/src/lib/helpers/redactQueryInText.ts": {
+      "fingerprint": "ac236dbd03094413c7f40f8cc865c4b35868c30baec9b3ed3342e34206063e0a",
+      "snapshot": {
+        "packages/lib/src/lib/helpers/redactQueryInText.ts": "c1215a03ce6755314415fa50f4e15aba3d5aa284bcd2bb5a5ec41faec97fb19f"
+      },
+      "head": "2b7e28fab602186554a7c2471482cc6d84085d4e",
+      "outcome": "out-of-scope",
+      "reason": "Internal helper, not exported; its behaviour is described through error.toJSON() in the skill",
+      "evidence": [
+        "pnpm check passes (lint, knip, docs:sync:check, run-tests.sh: unit 1581 passed, browser, ESM/Deno/Bun smoke and module suites; test:docs-examples 227 passed; docs:build)",
+        "new unit tests: authenticate.test.ts masks query credentials in the error text of a failed fetch that names the URL; FaxiosError.test.ts message/stack/cause/url masking, unlisted names kept, linear-time scan",
+        "deno run against the built dist: a refused connection no longer puts the authenticate api_key value in message, stack or toJSON()"
       ]
     }
   }

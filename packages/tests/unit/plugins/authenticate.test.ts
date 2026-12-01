@@ -256,6 +256,26 @@ describe("plugins::authenticate", () => {
     assert.ok(!json.includes("secret-query"), json);
   });
 
+  it("masks query credentials in the error text of a failed fetch that names the URL", async () => {
+    // Deno's fetch rejects with "error sending request for url (<the full URL>): …".
+    const fetch = async (input: Request | string | URL) => {
+      throw new TypeError(`error sending request for url (${input instanceof Request ? input.url : String(input)}): client error (Connect)`);
+    };
+    const api = faxios.create({ baseURL: BASE, env: { fetch } })
+      .use(authenticate(() => ({ query: { api_key: "secret-query" } })));
+
+    const err = await api.get("/x", { params: { page: "2" } }).catch((error: unknown) => error);
+
+    assert.ok(err instanceof FaxiosError);
+    assert.strictEqual(err.code, FaxiosError.ERR_NETWORK);
+    const json = JSON.stringify(err.toJSON());
+    assert.ok(!json.includes("secret-query"), json);
+    assert.ok(!err.message.includes("secret-query"), err.message);
+    assert.ok(!String(err.stack).includes("secret-query"), err.stack);
+    // Only the credential is masked: the request's own parameter stays readable.
+    assert.match(err.message, /\?page=2&api_key=\[REDACTED \*{4}\] client error/);
+  });
+
   it("rejects, sending nothing, credentials that can't be sent as given", async () => {
     const cases: Array<[unknown, string]> = [
       [ "token", FaxiosError.ERR_BAD_OPTION_VALUE ],

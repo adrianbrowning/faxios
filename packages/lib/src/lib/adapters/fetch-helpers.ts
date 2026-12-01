@@ -1,7 +1,7 @@
 "use strict";
 
 import type { ExtendedAbortSignal } from "../core/composeSignals.js";
-import FaxiosError from "../core/FaxiosError.js";
+import FaxiosError, { maskRedactedQuery } from "../core/FaxiosError.js";
 import type FaxiosHeaders from "../core/FaxiosHeaders.js";
 import stripUserInfo from "../helpers/stripUserInfo.js";
 import type {
@@ -126,13 +126,14 @@ const throwStagedTypeError = (err: Error, ctx: FetchContext): void => {
 
 // `Network Error: ENOTFOUND (GET https://host/path)`: the runtime's reason (its error code, else
 // its message) and the request. The URL loses its user info, query and fragment, which often
-// carry secrets.
+// carry secrets. A message can quote the full URL (Deno's does), so the value of each query
+// parameter the error's toJSON() masks is masked in it too.
 const networkErrorMessage = (cause: unknown, ctx: FetchContext): string => {
   const { config, url } = ctx;
   const code = getSafeProp(cause, "code");
   let reason = "";
   if (typeof code === "string" && code) reason = code;
-  else if (cause instanceof Error && cause.message) reason = cause.message;
+  else if (cause instanceof Error && cause.message) reason = maskRedactedQuery(cause.message, config);
   const method = getSafeProp(config, "method");
   const verb = (typeof method === "string" ? method : "get").toUpperCase();
   let target = "";

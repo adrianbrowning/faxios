@@ -270,6 +270,38 @@ describe("core::FaxiosError", () => {
       expect(performance.now() - start).toBeLessThan(50);
     });
 
+    it("masks the value of a redact-listed query parameter in the message, stack, causes and url", () => {
+      // A runtime's message can quote the request URL; a value can hold an unencoded `)`.
+      const cause = new TypeError("error sending request for url (http://h/x?page=2&API_KEY=secret)one): failed");
+      const config: InternalFaxiosRequestConfig = { headers: emptyHeaders, url: "/x?Api_Key=secret-two&page=2", redact: [ "api_key" ] };
+      const error = FaxiosError.from(cause, FaxiosError.ERR_NETWORK, config);
+      const outer = new FaxiosError("retry gave up on http://h/x?api%5Fkey=secret-three#top", "ECODE", config);
+      outer.cause = error;
+
+      const json = outer.toJSON();
+
+      expect(JSON.stringify(json)).not.toContain("secret");
+      expect(json.message).toBe("retry gave up on http://h/x?api%5Fkey=[REDACTED ****]#top");
+      expect(json.stack).toContain("?api%5Fkey=[REDACTED ****]#top");
+      expect(json.cause?.message).toBe("error sending request for url (http://h/x?page=2&API_KEY=[REDACTED ****] failed");
+      expect(json.config).toMatchObject({ url: "/x?Api_Key=[REDACTED ****]&page=2" });
+    });
+
+    it("leaves query parameters the redact list doesn't name as they are", () => {
+      const error = new FaxiosError("GET http://h/x?api_key=visible&page=2", "ECODE", { headers: emptyHeaders, redact: [ "token" ] });
+
+      expect(error.toJSON().message).toBe("GET http://h/x?api_key=visible&page=2");
+    });
+
+    it("masks query values in a long message in linear time", () => {
+      const error = new FaxiosError(`Network Error: http://host/x${"?a&a".repeat(1e5)}=1`, "ECODE", { headers: emptyHeaders, redact: [ "a" ] });
+
+      const start = performance.now();
+      error.toJSON();
+
+      expect(performance.now() - start).toBeLessThan(50);
+    });
+
     it("masks the token authBearer sent on a failed request", async () => {
       const api = faxios.create({
         baseURL: "http://localhost",
