@@ -1,6 +1,7 @@
 // @ts-self-types="./FaxiosError.d.ts" — required for Deno: index.d.ts re-exports SchemaValidationError from here
 "use strict";
 
+import redactQueryInText from "../helpers/redactQueryInText.js";
 import stripUserInfo, { stripUserInfoInText } from "../helpers/stripUserInfo.js";
 import type { FaxiosResponse, InternalFaxiosRequestConfig } from "../types.js";
 import type { StandardSchemaV1 } from "../types/standard-schema.js";
@@ -12,15 +13,37 @@ const REDACTED = "[REDACTED ****]";
 // Masked in every toJSON() snapshot; `config.redact` adds keys. Matched lower-cased.
 const DEFAULT_REDACT_KEYS: ReadonlyArray<string> = [ "authorization", "proxy-authorization", "cookie", "auth" ];
 
-// Build a plain-object snapshot of `config`: the value of any key (case-insensitive) listed in
-// `redactKeys` becomes REDACTED, and `url` and `baseURL` lose their user info. Walks arrays,
-// FaxiosHeaders, and what a value's own or class `toJSON` returns: called once with its key, as
-// JSON.stringify calls it, and never one only a polluted Object.prototype supplies. A value that
-// refers back to an object being walked (a cycle), and a value whose toJSON throws, are left out.
-// A value with a toJSON is kept as it is when its output holds nothing to mask, so it serializes
-// its own way; otherwise the masked copy of that output replaces it.
-function redactConfig(config: unknown, redactKeys: ReadonlyArray<string>): unknown {
-  const lowerKeys = new Set(redactKeys.map(k => String(k).toLowerCase()));
+// The lower-cased keys a toJSON() snapshot masks: the defaults and the config's own `redact`.
+function redactKeysOf(config: InternalFaxiosRequestConfig | undefined): ReadonlySet<string> {
+  const extraKeys = config && hasOwnProp(config, "redact") ? config.redact : undefined;
+  const keys = isArray(extraKeys)
+    ? [ ...DEFAULT_REDACT_KEYS, ...extraKeys.filter(key => typeof key === "string") ]
+    : DEFAULT_REDACT_KEYS;
+  return new Set(keys.map(key => key.toLowerCase()));
+}
+
+// Error text (a message, a stack) safe to log: no URL user info, and no value of a query
+// parameter named in `lowerKeys`, which a runtime's error can quote in the request URL.
+const safeText = (text: string, lowerKeys: ReadonlySet<string>): string =>
+  redactQueryInText(stripUserInfoInText(text), lowerKeys, REDACTED);
+
+/**
+ * `text` with the value of each query parameter that `config`'s toJSON() snapshot masks replaced,
+ * for an error message built from a runtime's error text.
+ */
+export function maskRedactedQuery(text: string, config: InternalFaxiosRequestConfig | undefined): string {
+  return redactQueryInText(text, redactKeysOf(config), REDACTED);
+}
+
+// Build a plain-object snapshot of `config`: the value of any key (lower-cased) in `lowerKeys`
+// becomes REDACTED, and `url` and `baseURL` lose their user info and the value of each query
+// parameter named in `lowerKeys`. Walks arrays, FaxiosHeaders, and what a value's own or class
+// `toJSON` returns: called once with its key, as JSON.stringify calls it, and never one only a
+// polluted Object.prototype supplies. A value that refers back to an object being walked (a
+// cycle), and a value whose toJSON throws, are left out. A value with a toJSON is kept as it is
+// when its output holds nothing to mask, so it serializes its own way; otherwise the masked copy
+// of that output replaces it.
+function redactConfig(config: unknown, lowerKeys: ReadonlySet<string>): unknown {
   const seen: Array<object> = [];
   // Every masked, stripped or dropped value, so a toJSON value knows whether its output changed.
   let edits = 0;
@@ -33,7 +56,7 @@ function redactConfig(config: unknown, redactKeys: ReadonlyArray<string>): unkno
       return REDACTED;
     }
     if ((lowerKey === "url" || lowerKey === "baseurl") && typeof value === "string") {
-      const stripped = stripUserInfo(value);
+      const stripped = redactQueryInText(stripUserInfo(value), lowerKeys, REDACTED);
       if (stripped !== value) edits++;
       return stripped;
     }
@@ -107,15 +130,16 @@ type SerializedCause = { cause?: SerializedCause; code?: string; message: string
 
 // A JSON-safe view of an error's cause chain: each error's name, string `code` and message,
 // without config, request or response (so a wrapped FaxiosError leaks none of its config), and
-// without URL user info. Non-errors and causes already seen (a cycle) end the chain.
-function serializeCause(cause: unknown, seen: Set<unknown>): SerializedCause | undefined {
+// without URL user info or the values of query parameters named in `lowerKeys`. Non-errors and
+// causes already seen (a cycle) end the chain.
+function serializeCause(cause: unknown, seen: Set<unknown>, lowerKeys: ReadonlySet<string>): SerializedCause | undefined {
   if (!(cause instanceof Error) || seen.has(cause)) return undefined;
   seen.add(cause);
   const code = getSafeProp(cause, "code");
-  const next = serializeCause(cause.cause, seen);
+  const next = serializeCause(cause.cause, seen, lowerKeys);
   return {
     name: cause.name,
-    message: stripUserInfoInText(cause.message),
+    message: safeText(cause.message, lowerKeys),
     ...(typeof code === "string" ? { code } : {}),
     ...(next ? { cause: next } : {}),
   };
@@ -222,25 +246,23 @@ class FaxiosError<T = unknown, D = unknown> extends Error {
 
   toJSON() {
     // The value of any credential key, and of any key listed in the config's own `redact`
-    // array (case-insensitive, at any depth), is replaced with REDACTED in the snapshot.
+    // array (case-insensitive, at any depth), is replaced with REDACTED in the snapshot, and so
+    // is the value of a query parameter of that name in the message, stack and causes.
     const config = this.config;
-    const extraKeys = config && hasOwnProp(config, "redact") ? config.redact : undefined;
-    const redactKeys = isArray(extraKeys)
-      ? [ ...DEFAULT_REDACT_KEYS, ...extraKeys.filter(key => typeof key === "string") ]
-      : DEFAULT_REDACT_KEYS;
-    const serializedConfig = redactConfig(config, redactKeys);
+    const lowerKeys = redactKeysOf(config);
+    const serializedConfig = redactConfig(config, lowerKeys);
 
     return {
       // Standard
-      message: stripUserInfoInText(this.message),
+      message: safeText(this.message, lowerKeys),
       name: this.name,
-      stack: this.stack === undefined ? undefined : stripUserInfoInText(this.stack),
+      stack: this.stack === undefined ? undefined : safeText(this.stack, lowerKeys),
       // Faxios
       config: serializedConfig,
       code: this.code,
       status: this.status,
       issues: this.issues,
-      cause: serializeCause(this.cause, new Set()),
+      cause: serializeCause(this.cause, new Set(), lowerKeys),
     };
   }
 }
