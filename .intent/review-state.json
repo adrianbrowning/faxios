@@ -1956,15 +1956,15 @@
       ]
     },
     "source:THREATMODEL.md": {
-      "fingerprint": "376ef61e293de5a3bb1f7ae68d24e1cd460e3bd08684a615e54d3b3c3b7ca991",
+      "fingerprint": "77999d935d0b2916f2afbd4b530412d3224672cef772e4d73a0b77d586c8c12c",
       "snapshot": {
-        "THREATMODEL.md": "35821aa05f0afe8d54a4c2d34aa0b6f18bd8bfb060edb4ed3617c1b3a7de7aca"
+        "THREATMODEL.md": "6feeba143dba995c37fbca91b8ceba1f055fb4b8d07373da1c51846ae64fc627"
       },
-      "head": "b79841dcb75aac4b98408cc96029146b5befe9a8",
+      "head": "2c9f4a972b9b5ad11fc56380e3f62ac5243336a5",
       "outcome": "no-change",
-      "reason": "Slice 02 changes CI/release workflows, threat model and license check script only; no skill guidance changes.",
+      "reason": "Adds a weekly schedule trigger to the lockfile audit workflow (and the threat-model sentence about when it runs); the packaged skill teaches faxios usage, not CI triggers.",
       "evidence": [
-        "Changed: THREATMODEL.md at b79841dcb75aac4b98408cc96029146b5befe9a8"
+        "git diff 2c9f4a972b9b5ad11fc56380e3f62ac5243336a5 -- THREATMODEL.md"
       ]
     },
     "source:packages/docs/.vitepress/theme/index.ts": {
@@ -3279,15 +3279,15 @@
       ]
     },
     "source:.github/workflows/lockfile-lint.yml": {
-      "fingerprint": "6778e1cce64c539090058ad102111c622252f82d9d4f9d9571cc24dff161d4e1",
+      "fingerprint": "d224d731093bca5ed11b03018fe9082ff70a32620d52c32fc45484ef0aadd5de",
       "snapshot": {
-        ".github/workflows/lockfile-lint.yml": "b5e2d3f2ac97057da22e62716793eed62f032cbcf4634f854866ad83d52184e7"
+        ".github/workflows/lockfile-lint.yml": "e50206dfe3c118611e09bcc222a187abf95b627368b643335acd1ac49a09c302"
       },
-      "head": "45b7b0555ce63551641d71fbf6964bd0c543a3ee",
+      "head": "2c9f4a972b9b5ad11fc56380e3f62ac5243336a5",
       "outcome": "no-change",
-      "reason": "Workflow header comment only; the packaged skill teaches nothing about lockfile linting",
+      "reason": "Adds a weekly schedule trigger to the lockfile audit workflow (and the threat-model sentence about when it runs); the packaged skill teaches faxios usage, not CI triggers.",
       "evidence": [
-        "Changed: .github/workflows/lockfile-lint.yml at 77d63ba2cdbfc1db43b424f0de8141e2a426586f"
+        "git diff 2c9f4a972b9b5ad11fc56380e3f62ac5243336a5 -- .github/workflows/lockfile-lint.yml"
       ]
     },
     "source:.github/workflows/run-ci.yml": {

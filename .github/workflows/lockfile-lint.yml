@@ -35,6 +35,10 @@ on:
       - '**/deno.lock'
       - '.github/dependabot.yml'
       - '.github/scripts/check-lockfile-coverage.mjs'
+  # Weekly run on main: surfaces new advisories against an unchanged lockfile,
+  # before they first fail an unrelated PR.
+  schedule:
+    - cron: '43 6 * * 2'
 
 permissions:
   contents: read

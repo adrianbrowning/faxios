@@ -380,7 +380,7 @@ Mitigations adopted and recommended. Adopted items are enforced via the repo; ot
    All maintainers use FIDO2/WebAuthn for GitHub auth and `sk-ssh-ed25519@openssh.com` for git push. A stolen `~/.ssh/id_ed25519_sk` is useless without the physical key. This converts "steal a file" into "steal a file and a physical object." Each maintainer should keep a backup key registered and stored separately.
 
 5. Audit lockfile diffs on dependency-update PRs as carefully as code.
-   A large `pnpm-lock.yaml` diff hides a lot. Tooling: `npm diff`, `lockfile-lint` (run on every lockfile change by `.github/workflows/lockfile-lint.yml`), Socket.dev's PR integration. Pay particular attention to new packages with install scripts: with `strictDepBuilds: true`, one has to be added to `allowBuilds` in `pnpm-workspace.yaml`, so that diff is the place to look.
+   A large `pnpm-lock.yaml` diff hides a lot. Tooling: `npm diff`, `lockfile-lint` (run on every lockfile change and weekly on main by `.github/workflows/lockfile-lint.yml`), Socket.dev's PR integration. Pay particular attention to new packages with install scripts: with `strictDepBuilds: true`, one has to be added to `allowBuilds` in `pnpm-workspace.yaml`, so that diff is the place to look.
 
 6. Don't add dev dependencies casually.
    Each one is a recurring trust decision delegated to a stranger. Prefer tools that can run via `npx` on demand (not in `node_modules`) or that are already in the tree.
