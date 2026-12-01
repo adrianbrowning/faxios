@@ -103,6 +103,7 @@ jobs:
       # check-license.ts checks npm's stricter file list (pnpm adds the root LICENSE). pnpm pack runs
       # no lifecycle scripts: the repo .npmrc sets ignore-scripts=true, and packages/lib has no
       # prepack, prepare or postpack script.
+      # THREATMODEL.md section 3.1 (System overview) describes this flow: review and update it when this step changes.
       - name: Pack tarball
         id: pack
         working-directory: packages/lib

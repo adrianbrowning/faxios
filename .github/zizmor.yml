@@ -9,4 +9,4 @@ rules:
       # needs npm >= 11.5.1. The entries are line numbers of the `run:` lines;
       # a note above each `Pin npm` step in release.yml points back here.
       - release.yml:271
-      - release.yml:415
+      - release.yml:416

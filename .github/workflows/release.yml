@@ -277,6 +277,7 @@ jobs:
 
       # The checksum comes from run-ci's job output, not from the artifact, so
       # a replaced artifact fails here.
+      # THREATMODEL.md section 3.1 (System overview) describes this flow: review and update it when this script changes.
       - name: Check the tarball is the one CI tested
         working-directory: tarball
         env:
