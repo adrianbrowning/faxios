@@ -6,7 +6,7 @@
   "include": ["@gcmdev/faxios"],
   "packages": {
     "@gcmdev/faxios": {
-      "publishCommand": "for i in 1 2 3 4 5; do test -n \"$(npm view @gcmdev/faxios@{{version}} version 2>/dev/null)\" && exit 0; sleep 10; done; exit 1"
+      "publishCommand": "for i in $(seq 1 30); do test -n \"$(npm view @gcmdev/faxios@{{version}} version 2>/dev/null)\" && exit 0; sleep 10; done; exit 1"
     }
   }
 }
