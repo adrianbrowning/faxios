@@ -3321,15 +3321,15 @@
       ]
     },
     "source:.github/workflows/links.yml": {
-      "fingerprint": "8af785a79a1577c96d9099c0e2371c84e95bbc051f23bbe095754cc474e25210",
+      "fingerprint": "3d655524a5758d2339d39b3d5db9a97cf72a0ea2de508c550494a0c84d0fc4a5",
       "snapshot": {
-        ".github/workflows/links.yml": "7ae08ae36ceecccd429f93ddc97406176619aed302324464ba77c38ad4f11925"
+        ".github/workflows/links.yml": "c6d5e1231f894cfdb38a173c47384cefa57673a2b102f40c7443a79da637faf7"
       },
-      "head": "0f2caf939ec854fba295170e591f96f55d3dc640",
-      "outcome": "no-change",
-      "reason": "Contributor docs, PR template, link check and test lint config only; the configure-requests skill teaches no contributor workflow, so nothing it teaches changed",
+      "head": "f6a4ed43dc3d0221e0107a652d6252f38eb13f45",
+      "outcome": "out-of-scope",
+      "reason": "Link-check config: docs-site routes are remapped to their page sources; no skill guidance",
       "evidence": [
-        "Changed: .github/workflows/links.yml at 5ec7ea4b09f436506a6044c02747686361b3b9af"
+        "lychee with the workflow args: 415 links, 0 errors; a probe with a missing page fails in site-URL and /pages/ form; pnpm run lint:actions: no findings"
       ]
     },
     "source:SECURITY.md": {
@@ -3345,15 +3345,15 @@
       ]
     },
     "source:lychee.toml": {
-      "fingerprint": "c0fe3c4f9430b3dd8a7ec099c16cc4226b80e715320404555b2fbb23775640b3",
+      "fingerprint": "19dc62a5e2c7fac694340aa65f306aeb2c9a898defe43fd7c6a2961e56be3f11",
       "snapshot": {
-        "lychee.toml": "3c46af01cb3b75dbee8c74d8b2c40c67149fc86ddbaef96aaa0ec04bb20bdfb9"
+        "lychee.toml": "66f569889288bbf7f43c8d8be1413630d7e644d56e4ceb9edbea6cd2030ded74"
       },
-      "head": "3e5686d320e78385f1ec031751acfb9708046ebe",
-      "outcome": "updated",
-      "reason": "#188: docs drop axios leftovers (Node 24 floor, upload progress, -1 limits, examples/sandbox/ECOSYSTEM removed); configure-requests axios-differences reference no longer says the guide is wrong",
+      "head": "f6a4ed43dc3d0221e0107a652d6252f38eb13f45",
+      "outcome": "out-of-scope",
+      "reason": "Link-check config: docs-site routes are remapped to their page sources; no skill guidance",
       "evidence": [
-        "Changed: lychee.toml at 0d29ef57a3fe515a24238021a15d55bf002bc8b9"
+        "lychee with the workflow args: 415 links, 0 errors; a probe with a missing page fails in site-URL and /pages/ form; pnpm run lint:actions: no findings"
       ]
     },
     "source:packages/docs/pages/misc/security.md": {
