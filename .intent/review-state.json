@@ -8063,6 +8063,19 @@
         "new unit tests: authenticate.test.ts masks query credentials in the error text of a failed fetch that names the URL; FaxiosError.test.ts message/stack/cause/url masking, unlisted names kept, linear-time scan",
         "deno run against the built dist: a refused connection no longer puts the authenticate api_key value in message, stack or toJSON()"
       ]
+    },
+    "source:.upstream-sync": {
+      "fingerprint": "1ef3e4456d7b89f682a27bd412913aa78d5ec4b58ff4fa5e869a8df531fd3f42",
+      "snapshot": {
+        ".upstream-sync": "496c28c1a94ff4ba66425b25a9b7e19c7bf6b8bff1d70a7e56fb98c956710286"
+      },
+      "head": "39504249f0b597110ab2828d3423d51ad2ac96fb",
+      "outcome": "out-of-scope",
+      "reason": "Maintainer record of the last axios commit reviewed for back-porting. Not library code or API; the configure-requests skill does not cover it.",
+      "evidence": [
+        "git diff 2c9f4a97..HEAD -- .upstream-sync: new 7-line key=value file",
+        "pnpm run lint:knip and pnpm run docs:sync:check pass"
+      ]
     }
   }
 }
