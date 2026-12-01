@@ -1,0 +1,7 @@
+# The last axios commit reviewed for back-porting to faxios. The next review starts after
+# last_reviewed_commit on the axios default branch (v1.x). Reviewed is not ported: the open
+# work is in the tracking issue.
+last_synced_tag=v1.21.1
+last_reviewed_commit=7c281d8f7a054a5a1527a50cbe444e217599274a
+review_date=2026-12-01
+tracking_issue=https://github.com/adrianbrowning/faxios/issues/415
