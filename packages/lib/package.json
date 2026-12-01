@@ -120,8 +120,5 @@
       "default": "./dist/lib/helpers/combineURLs.js"
     },
     "./package.json": "./package.json"
-  },
-  "imports": {
-    "#src/*.ts": "./src/*.ts"
   }
 }

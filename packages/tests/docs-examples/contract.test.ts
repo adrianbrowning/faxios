@@ -121,7 +121,7 @@ describe("contract blocks", () => {
     mkdirSync(sourceDir, { recursive: true });
     writeFileSync(markdown, blocks.join("\n"));
     const extracted = extractBlocks([ markdown ], outDir);
-    writeFileSync(join(outDir, "tsconfig.json"), JSON.stringify({ extends: "../tsconfig.json", include: [ "./*.ts" ] }));
+    writeFileSync(join(outDir, "tsconfig.json"), JSON.stringify({ extends: "../tsconfig.examples.json", include: [ "./*.ts" ] }));
 
     const tsc = join(import.meta.dirname, "../node_modules/.bin/tsc");
     const output = await promisify(execFile)(tsc, [ "-p", join(outDir, "tsconfig.json") ]).then(

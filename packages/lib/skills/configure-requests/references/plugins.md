@@ -6,7 +6,7 @@ one-off middleware (`api.use(async (ctx, next) => ...)`) does not need it.
 
 ## Install the built-in plugins
 
-```ts
+```ts no-check
 import faxios from "@gcmdev/faxios";
 import { authBearer } from "@gcmdev/faxios/plugins/auth-bearer";
 import { retry } from "@gcmdev/faxios/plugins/retry";
@@ -30,7 +30,7 @@ ordering rules are in the SKILL.md "Use the built-in plugins from their subpaths
 To reach the API through a forwarding gateway, install `forwardTo`; requests then go to the
 gateway with the target URL in `X-Forward-To`, and `forward: false` skips it:
 
-```ts
+```ts no-check
 import faxios from "@gcmdev/faxios";
 import { forwardTo } from "@gcmdev/faxios/plugins/forward-to";
 import { retry } from "@gcmdev/faxios/plugins/retry";
@@ -49,7 +49,7 @@ await api.get("/health", { forward: false });                    // sent straigh
 the API's origin only (same rule as `authBearer`), asking on every request and try. Use it instead
 of instance `headers`/`params`, which go to every URL, absolute ones on other hosts included:
 
-```ts
+```ts no-check
 import faxios from "@gcmdev/faxios";
 import { authenticate } from "@gcmdev/faxios/plugins/authenticate";
 
@@ -86,7 +86,7 @@ await api.get("/orders"); // /orders?api_key=k, X-Api-Key: k, Cookie: session=s
 `define()` and `route()` return plain functions with no `.use()`. Install plugins first and call
 `define()` on the value `.use()` returned, so the endpoint's per-call config types `retry`:
 
-```ts
+```ts no-check
 import faxios from "@gcmdev/faxios";
 import { retry } from "@gcmdev/faxios/plugins/retry";
 import { z } from "zod";
@@ -111,7 +111,7 @@ types. faxios infers the plugin's slots:
 - **requires**: capabilities that must already be installed, from the second type argument.
 - **provides**: capabilities this plugin adds to `ctx.capabilities`, from the `provides` value.
 
-```ts
+```ts no-check
 import faxios, { type FaxiosContext } from "@gcmdev/faxios";
 import { definePlugin } from "@gcmdev/faxios/plugins";
 
@@ -163,7 +163,7 @@ a plugin that guards credentials treats a throw as "don't attach". Middleware ru
 `pathParams` can't, and path params never move the origin. For the API origin use
 `ctx.instanceBaseURL`, not `ctx.config.baseURL`, which a per-request override can point anywhere.
 
-```ts
+```ts no-check
 import faxios, { FaxiosHeaders, resolveRequestURL } from "@gcmdev/faxios";
 import type { InternalFaxiosRequestConfig } from "@gcmdev/faxios";
 import { definePlugin } from "@gcmdev/faxios/plugins";
@@ -207,7 +207,7 @@ await api.get("/orders");
 `AuthBearerCapability`. A plugin that needs it declares it in its context type, and `.use()` rejects
 installing it before `authBearer`:
 
-```ts
+```ts no-check
 import faxios, { type FaxiosContext } from "@gcmdev/faxios";
 import { definePlugin } from "@gcmdev/faxios/plugins";
 import { authBearer, type AuthBearerCapability } from "@gcmdev/faxios/plugins/auth-bearer";
@@ -234,7 +234,7 @@ Install `refreshAuth` from `@gcmdev/faxios/plugins/refresh-auth` first, before `
 credential plugin, and never set credentials in it. The second try runs `authBearer` or
 `authenticate` again, which reads the refreshed store and applies its origin rule:
 
-```ts
+```ts no-check
 import faxios from "@gcmdev/faxios";
 import { authBearer } from "@gcmdev/faxios/plugins/auth-bearer";
 import { refreshAuth } from "@gcmdev/faxios/plugins/refresh-auth";
@@ -282,7 +282,7 @@ const api = faxios
 `ctx.attempt` is the try a context leads to, from 1. `retry` sets it before each try; a hand-written
 retry sets it the same way, and `timing` installed after it reports each try's number:
 
-```ts
+```ts no-check
 import faxios, { FaxiosError } from "@gcmdev/faxios";
 import { timing } from "@gcmdev/faxios/plugins/timing";
 

@@ -52,6 +52,11 @@ skills:
             adrianbrowning/faxios:packages/tests/unit/plugins/*.test.ts,
             adrianbrowning/faxios:MIGRATION_GUIDE.md
           ],
+        references:
+          [
+            references/axios-differences.md,
+            references/plugins.md
+          ],
         requires: [],
         purpose: "Teach agents the request surface faxios actually implements (one fetch
           transport, .use() middleware, AbortSignal cancellation, Standard

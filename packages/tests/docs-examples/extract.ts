@@ -250,7 +250,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const outDir = values.out ? join(here, values.out) : defaultOutDir;
   const blocks = extractBlocks(paths, outDir);
   if (values.out) {
-    writeFileSync(join(outDir, "tsconfig.json"), JSON.stringify({ extends: "../tsconfig.json", include: [ "./*.ts", "./*.js" ] }));
+    writeFileSync(join(outDir, "tsconfig.json"), JSON.stringify({ extends: "../tsconfig.examples.json", include: [ "./*.ts", "./*.js" ] }));
   }
   const runnable = blocks.filter(block => block.run).length;
   console.log(`Extracted ${blocks.length} blocks (${runnable} runnable) from ${paths.length} files to ${relative(process.cwd(), outDir)}`);
