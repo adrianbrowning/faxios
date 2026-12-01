@@ -4,9 +4,9 @@
   "type": "module",
   "scripts": {
     "build": "pnpm --filter @gcmdev/faxios build",
-    "test": "pnpm --filter @faxios/tests test",
+    "test": "pnpm run build && pnpm --filter @faxios/tests test",
     "test:vitest": "pnpm --filter @faxios/tests test:vitest",
-    "test:vitest:unit": "pnpm --filter @faxios/tests test:vitest:unit",
+    "test:vitest:unit": "pnpm run build && pnpm --filter @faxios/tests test:vitest:unit",
     "test:vitest:browser": "pnpm --filter @faxios/tests test:vitest:browser",
     "test:vitest:browser:headless": "pnpm --filter @faxios/tests test:vitest:browser:headless",
     "test:vitest:watch": "pnpm --filter @faxios/tests test:vitest:watch",

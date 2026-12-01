@@ -78,7 +78,7 @@ Paths are relative to `packages/lib/src/lib/`.
 
 ## Tests
 
-- `pnpm test` needs a built `packages/lib/dist` (the bundle-size unit test bundles it): run `pnpm run build` first in a fresh worktree; `run-tests.sh` and CI build it first.
+- The bundle-size unit test bundles the built `packages/lib/dist`. The root `pnpm test` and `pnpm run test:vitest:unit` scripts run `pnpm run build` first; the `packages/tests` scripts and a direct `vitest` call do not, so run `pnpm run build` before them in a fresh worktree.
 - Run one unit test file from the repo root with `pnpm test:vitest:unit unit/helpers/combineURLs.test.ts`; the path is relative to `packages/tests`. Don't put `--` before the path: Vitest then ignores the filter and runs every file.
 - Use `packages/tests/setup/server.ts` for local HTTP servers and clean up with `try/finally`; leaked servers hang Vitest.
 - Browser tests mock `globalThis.fetch`; restore globals and reset spies in cleanup hooks.
