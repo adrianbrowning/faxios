@@ -1,5 +1,8 @@
 # Link check for the repository's Markdown (.github/workflows/links.yml).
-# Docs-site routes (/pages/...) are checked by the VitePress build instead.
+# Docs-site routes, as `/pages/...` or as the deployed site URL, are remapped to their page sources
+# in packages/docs/pages/ (`--remap` in links.yml, which needs the checkout path), so a link to a
+# page that a release has not deployed yet passes and a link to a missing page fails.
+fallback_extensions = ["md"]
 no_progress = true
 max_concurrency = 4
 max_retries = 5
@@ -10,7 +13,6 @@ include_mail = false
 exclude = [
   '^https?://(localhost|127\.0\.0\.1)',
   '^https?://([a-z0-9-]+\.)?example\.(com|org|net)',
-  '^file://.*/pages/',
   # npm's website answers 403 to GitHub Actions runners.
   '^https?://(www\.)?npmjs\.(com|org)/',
 ]

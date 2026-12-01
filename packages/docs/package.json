@@ -21,8 +21,5 @@
   "devDependencies": {
     "esbuild": "catalog:",
     "vue": "^3.5.46"
-  },
-  "imports": {
-    "#src/*.ts": "./src/*.ts"
   }
 }

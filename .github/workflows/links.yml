@@ -40,6 +40,7 @@ jobs:
           args: >-
             --config lychee.toml
             --root-dir ${{ github.workspace }}
+            --remap '^(https://adrianbrowning\.github\.io/faxios|file://${{ github.workspace }})/pages/(.*)$ file://${{ github.workspace }}/packages/docs/pages/$2'
             '*.md' '.github/**/*.md' 'docs/**/*.md'
             'packages/docs/index.md' 'packages/docs/pages/**/*.md'
             'packages/lib/README.md' 'packages/lib/skills/**/*.md'

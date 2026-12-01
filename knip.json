@@ -10,7 +10,7 @@
       "project": ["**/*.{js,ts,cjs,mjs,mts}"],
       // @tanstack/query-core: imported only by the docs example blocks that
       // docs-examples/extract.ts writes to the git-ignored .generated/ directory.
-      "ignoreDependencies": ["@gcmdev/faxios", "zod", "@tanstack/query-core"]
+      "ignoreDependencies": ["@tanstack/query-core"]
     },
     "packages/docs": {
       "project": ["**/*.{js,ts,mts,vue}"],
@@ -21,10 +21,9 @@
       "project": ["**/*.{js,ts,cjs,mjs,mts}"]
     }
   },
-  "ignoreBinaries": ["mkfifo", "sha256sum", "uvx"],
+  "ignoreBinaries": ["uvx"],
   "ignoreDependencies": [
     "@vitest/browser",
-    "@tanstack/intent",
     "zod"
   ],
   "ignoreExportsUsedInFile": true
