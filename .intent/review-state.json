@@ -3,13 +3,13 @@
   "baseline": "01316e1099c60976353ebc6db91a69d83bcfd807",
   "items": {
     "skill:packages/lib/skills/configure-requests/SKILL.md": {
-      "fingerprint": "b846ae360230323f392741e87dcb04ae4b622ca5e71d3a1ebae612c63c9df2eb",
+      "fingerprint": "3128103dadc423ef8d1bdb092f22916a98aa3d034183908e1747c4eb907032b9",
       "snapshot": {
         "MIGRATION_GUIDE.md": "94a7af949f00c7f5acbe91e6e3307d03273ca778d7e9a305e30ea4f64dbdcc5b",
-        "packages/lib/package.json": "52c3cf636d84cc46e905bc4532230eb7f9f71b313d682b1dfe8c2ad59d0202a5",
+        "packages/lib/package.json": "0c0863a3d219ebf54932922673526fb73c0f6109382287d3e83601d701106f39",
         "packages/lib/skills/configure-requests/SKILL.md": "52c705f387ddace04da55ba7095c346fa9e823bf8145e4c0a66383ba100705e4",
         "packages/lib/skills/configure-requests/references/axios-differences.md": "c1ce9978066ae8e7bbe805ce0accf23544d1f15076d18975597a2a17bfa5ae4f",
-        "packages/lib/skills/configure-requests/references/plugins.md": "ade328b3a173ce36fe70ad033b2379a6c4871e4273b1c6d81fda125c94dbd52c",
+        "packages/lib/skills/configure-requests/references/plugins.md": "8495db229525f29cce7d635cd83a2386ac31e88953038b6307671b2b7c55c529",
         "packages/lib/src/index.ts": "39264439a2f273bd4c9479a29a9a1435b421f06bdf846d87d3f685311db947ea",
         "packages/lib/src/lib/adapters/fetch.ts": "848ec208d3351257d9e04215441c42e5ede8fa4ea2cccb674e990c9f8d540872",
         "packages/lib/src/lib/core/Faxios.ts": "189c1330e4c53e434d32a4493a889811dc611b4d0e0dfdcc15c07c41da4210e5",
@@ -46,24 +46,24 @@
         "packages/tests/unit/plugins/retry.test.ts": "c488edba29d2771b27df54f4dd800bb1d0171e0cd7e88be6ad7834d69428d1fb",
         "packages/tests/unit/plugins/timing.test.ts": "ef659a9760dbdbcb791add3d877c1cd768172c5bf2b45a1ee5b13d7928a76712"
       },
-      "head": "edb8b3689df521ac7b5a245db580803c931f6e60",
+      "head": "ad56573da528acfac2466d6a051bb71c582895bf",
       "outcome": "no-change",
-      "reason": "Dev tool version catalog, audit overrides and lockfile updates only; no skill guidance or library behavior changes",
+      "reason": "plugins.md blocks get the no-check fence word only (Intent 0.5.6 maps package subpaths to src/* and cannot resolve the plugin exports); test:docs-examples still type-checks and runs them. package.json loses the unused #src/*.ts imports entry. No guidance text changed",
       "evidence": [
-        "Changed: packages/lib/package.json at edb8b3689df521ac7b5a245db580803c931f6e60"
+        "pnpm exec intent maintainer check passes (Validated 1 skill files); pnpm test:docs-examples 227 passed; pnpm lint and pnpm lint:knip pass"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "928a946b8ad6e907e7d16e88c361cfb766bce858a5f1450d76a7d4e21ffb713a",
+      "fingerprint": "4cb0900968ed63d9731edcd25bc56e810b8d0e814065bd778eda60ade08ac040",
       "snapshot": {
         "MIGRATION_GUIDE.md": "94a7af949f00c7f5acbe91e6e3307d03273ca778d7e9a305e30ea4f64dbdcc5b",
         "_artifacts/domain_map.yaml": "2ac8ac166b24e9f249f46d37d509214939b6a134f04f2950242714d1bbf541f3",
         "_artifacts/skill_spec.md": "5f66d1460a7b7a9d811b2bbe4c74f1a747d1edc2e263a213216d9450c037ace9",
-        "_artifacts/skill_tree.yaml": "3338f777a40585dd0281c0d1f6c141e43a7c38e52660d1dff00713aa8d5f6677",
-        "packages/lib/package.json": "52c3cf636d84cc46e905bc4532230eb7f9f71b313d682b1dfe8c2ad59d0202a5",
+        "_artifacts/skill_tree.yaml": "09ba38f000649699460af455ae05cb683fb28e7b6c2709df57783e9ee11bac1a",
+        "packages/lib/package.json": "0c0863a3d219ebf54932922673526fb73c0f6109382287d3e83601d701106f39",
         "packages/lib/skills/configure-requests/SKILL.md": "52c705f387ddace04da55ba7095c346fa9e823bf8145e4c0a66383ba100705e4",
         "packages/lib/skills/configure-requests/references/axios-differences.md": "c1ce9978066ae8e7bbe805ce0accf23544d1f15076d18975597a2a17bfa5ae4f",
-        "packages/lib/skills/configure-requests/references/plugins.md": "ade328b3a173ce36fe70ad033b2379a6c4871e4273b1c6d81fda125c94dbd52c",
+        "packages/lib/skills/configure-requests/references/plugins.md": "8495db229525f29cce7d635cd83a2386ac31e88953038b6307671b2b7c55c529",
         "packages/lib/src/index.ts": "39264439a2f273bd4c9479a29a9a1435b421f06bdf846d87d3f685311db947ea",
         "packages/lib/src/lib/adapters/fetch.ts": "848ec208d3351257d9e04215441c42e5ede8fa4ea2cccb674e990c9f8d540872",
         "packages/lib/src/lib/core/Faxios.ts": "189c1330e4c53e434d32a4493a889811dc611b4d0e0dfdcc15c07c41da4210e5",
@@ -100,11 +100,11 @@
         "packages/tests/unit/plugins/retry.test.ts": "c488edba29d2771b27df54f4dd800bb1d0171e0cd7e88be6ad7834d69428d1fb",
         "packages/tests/unit/plugins/timing.test.ts": "ef659a9760dbdbcb791add3d877c1cd768172c5bf2b45a1ee5b13d7928a76712"
       },
-      "head": "edb8b3689df521ac7b5a245db580803c931f6e60",
-      "outcome": "no-change",
-      "reason": "Dev tool version catalog, audit overrides and lockfile updates only; no skill guidance or library behavior changes",
+      "head": "ad56573da528acfac2466d6a051bb71c582895bf",
+      "outcome": "updated",
+      "reason": "skill_tree.yaml lists the skill reference files, which Intent 0.5.6 requires",
       "evidence": [
-        "Changed: packages/lib/package.json at edb8b3689df521ac7b5a245db580803c931f6e60"
+        "pnpm exec intent maintainer check passes (Validated 1 skill files); pnpm test:docs-examples 227 passed; pnpm lint and pnpm lint:knip pass"
       ]
     },
     "source:PRE_RELEASE_CHANGELOG.md": {
@@ -614,15 +614,15 @@
       ]
     },
     "source:packages/tests/docs-examples/extract.ts": {
-      "fingerprint": "b1002032eb0ab8db980797f966b27b5ac7c2559a911f905c9c70aeddca91d1a2",
+      "fingerprint": "c170d50434be6e83e524204e09eeb81bbba8628c2c1e97da09e740698cced2cd",
       "snapshot": {
-        "packages/tests/docs-examples/extract.ts": "641d948b0cadb8713dd9e8cfa3ebfed091e1c1d43e355b1d15b76cbaebdd0381"
+        "packages/tests/docs-examples/extract.ts": "b6fce375ee2a19057c91e8ae0f3d4cc43e02573af3c80553ea19f33109c643e3"
       },
-      "head": "32234c458f13a175aa56a692ac189f4129775038",
-      "outcome": "no-change",
-      "reason": "Docs-example tooling only: mdcode-ts 0.1.0 sync check, source-backed README examples, and check= markers on skill and migration-guide fences; what the configure-requests skill teaches is unchanged. pnpm test:docs-examples runs the skill's blocks (206 passed).",
+      "head": "ad56573da528acfac2466d6a051bb71c582895bf",
+      "outcome": "out-of-scope",
+      "reason": "Tooling only: dependency catalog bump, knip config, docs-examples tsconfig rename for typescript-eslint 8.74, empty bump file; no skill guidance",
       "evidence": [
-        "Changed: packages/tests/docs-examples/extract.ts at 02bc02539714e48c32c881c43720b5d34bb375f7"
+        "pnpm exec intent maintainer check passes (Validated 1 skill files); pnpm test:docs-examples 227 passed; pnpm lint and pnpm lint:knip pass"
       ]
     },
     "source:packages/docs/pages/advanced/route.md": {
@@ -3159,15 +3159,15 @@
       ]
     },
     "source:pnpm-workspace.yaml": {
-      "fingerprint": "d6e6ddcf0744f7249d1c594cff07491cf8cb608c87ee82a2b21b59e152f11a25",
+      "fingerprint": "631eb6e1124e8c3453e6a2260514ca1133e8c0fd2bc7a2d0bd6c4186162d0124",
       "snapshot": {
-        "pnpm-workspace.yaml": "a608648f75644874504c1bfdb1d94fe4b3146cb992a9f37fad5c5dc195b5d733"
+        "pnpm-workspace.yaml": "89e4fe35daf278696ed595bf92a70233afb3843845be0a42ca6bb1380557cef3"
       },
-      "head": "edb8b3689df521ac7b5a245db580803c931f6e60",
-      "outcome": "no-change",
-      "reason": "Dev tool version catalog, audit overrides and lockfile updates only; no skill guidance or library behavior changes",
+      "head": "ad56573da528acfac2466d6a051bb71c582895bf",
+      "outcome": "out-of-scope",
+      "reason": "Tooling only: dependency catalog bump, knip config, docs-examples tsconfig rename for typescript-eslint 8.74, empty bump file; no skill guidance",
       "evidence": [
-        "Changed: pnpm-workspace.yaml at edb8b3689df521ac7b5a245db580803c931f6e60"
+        "pnpm exec intent maintainer check passes (Validated 1 skill files); pnpm test:docs-examples 227 passed; pnpm lint and pnpm lint:knip pass"
       ]
     },
     "source:sharedConfig/eslint.config.style.ts": {
@@ -7063,15 +7063,15 @@
       ]
     },
     "source:packages/tests/docs-examples/contract.test.ts": {
-      "fingerprint": "46101ac4dc1ab16a91ec9dc21cc6a2eeb5b59a0bb0601a110e8be88d09daca4e",
+      "fingerprint": "d9bf1f00182d264b3f8b3e0e0324f7b666b0265d6344cd215ec3b19439af1ad0",
       "snapshot": {
-        "packages/tests/docs-examples/contract.test.ts": "a53c93bacee333328ce33bc25da51ec6ef33874ae6e398d6db08a57d70b7ba87"
+        "packages/tests/docs-examples/contract.test.ts": "56c8e1e69265be83a25f958ac127f1d4fefeb8829810fcdb25aefad955178c5e"
       },
-      "head": "6231eaa21f0c73f7cd2c56a2424287607b2dadc9",
-      "outcome": "no-change",
-      "reason": "Rebased onto the branch below; this layer changes no guidance the skill teaches beyond what its PR describes.",
+      "head": "ad56573da528acfac2466d6a051bb71c582895bf",
+      "outcome": "out-of-scope",
+      "reason": "Tooling only: dependency catalog bump, knip config, docs-examples tsconfig rename for typescript-eslint 8.74, empty bump file; no skill guidance",
       "evidence": [
-        "Changed files: packages/tests/docs-examples/contract.test.ts"
+        "pnpm exec intent maintainer check passes (Validated 1 skill files); pnpm test:docs-examples 227 passed; pnpm lint and pnpm lint:knip pass"
       ]
     },
     "source:packages/tests/docs-examples/contract.ts": {
@@ -7973,16 +7973,15 @@
       ]
     },
     "source:knip.json": {
-      "fingerprint": "6be9f175c6fdc1d7846305a36853c5293f35956116f7e9006172bd51bfbcbf09",
+      "fingerprint": "2d281dc6f6b296adc0e572477670baf3598dc6a496cb8cb81e02e1ddc2d918fe",
       "snapshot": {
-        "knip.json": "90e7d4084920e331896a1ef89ca156d88515ccaff7a3287ca8bfa564ff53d4d6"
+        "knip.json": "00891bb108d984b1279006aecdb5572773c998d476198901155d53eba03af82c"
       },
-      "head": "2d805d7810d5200bec9f3c2b68d43b5b6089a5a2",
-      "outcome": "no-change",
-      "reason": "Dev tooling only: knip.json lists mkfifo in ignoreBinaries because packages/tests/unit/scripts/intentRestack.test.ts creates a FIFO at a deleted path with the mkfifo binary; no faxios API, option or behavior the configure-requests skill teaches changed",
+      "head": "ad56573da528acfac2466d6a051bb71c582895bf",
+      "outcome": "out-of-scope",
+      "reason": "Tooling only: dependency catalog bump, knip config, docs-examples tsconfig rename for typescript-eslint 8.74, empty bump file; no skill guidance",
       "evidence": [
-        "knip.json at 3ae1fa69: ignoreBinaries gains mkfifo",
-        "packages/tests/unit/scripts/intentRestack.test.ts runs mkfifo"
+        "pnpm exec intent maintainer check passes (Validated 1 skill files); pnpm test:docs-examples 227 passed; pnpm lint and pnpm lint:knip pass"
       ]
     },
     "source:.omp/factory.json": {
@@ -7998,6 +7997,42 @@
         "test:docs-examples resolves @gcmdev/faxios to packages/lib/dist, which pnpm run build writes",
         "lint:actions runs uvx zizmor, which needs uv",
         "No file under packages/lib changed in this layer"
+      ]
+    },
+    "source:.bumpy/fast-lively-yak.md": {
+      "fingerprint": "749ee089ef8250dd4de0e9a698e6c8b7328b338e6f16a410a7412786809334d4",
+      "snapshot": {
+        ".bumpy/fast-lively-yak.md": "d487269d2de0655a9ed127c83b0d1006d724e600385b32f4f4b39893c1e0164b"
+      },
+      "head": "ad56573da528acfac2466d6a051bb71c582895bf",
+      "outcome": "out-of-scope",
+      "reason": "Tooling only: dependency catalog bump, knip config, docs-examples tsconfig rename for typescript-eslint 8.74, empty bump file; no skill guidance",
+      "evidence": [
+        "pnpm exec intent maintainer check passes (Validated 1 skill files); pnpm test:docs-examples 227 passed; pnpm lint and pnpm lint:knip pass"
+      ]
+    },
+    "source:packages/tests/docs-examples/tsconfig.examples.json": {
+      "fingerprint": "024dc3c12218a01e38e476001059f5a788c5998b4ccf6cc9ad7b6f1906f9e11e",
+      "snapshot": {
+        "packages/tests/docs-examples/tsconfig.examples.json": "932549169c60b457e946ffd6274c4f09dfd00ef9835f7aa1a49394a934c4a679"
+      },
+      "head": "ad56573da528acfac2466d6a051bb71c582895bf",
+      "outcome": "out-of-scope",
+      "reason": "Tooling only: dependency catalog bump, knip config, docs-examples tsconfig rename for typescript-eslint 8.74, empty bump file; no skill guidance",
+      "evidence": [
+        "pnpm exec intent maintainer check passes (Validated 1 skill files); pnpm test:docs-examples 227 passed; pnpm lint and pnpm lint:knip pass"
+      ]
+    },
+    "source:packages/tests/docs-examples/tsconfig.json": {
+      "fingerprint": "ec8ac1855ce4a03179e904fbdb8065cc17e91eeac8c3b603d5cebb713e5ae0e0",
+      "snapshot": {
+        "packages/tests/docs-examples/tsconfig.json": null
+      },
+      "head": "ad56573da528acfac2466d6a051bb71c582895bf",
+      "outcome": "out-of-scope",
+      "reason": "Tooling only: dependency catalog bump, knip config, docs-examples tsconfig rename for typescript-eslint 8.74, empty bump file; no skill guidance",
+      "evidence": [
+        "pnpm exec intent maintainer check passes (Validated 1 skill files); pnpm test:docs-examples 227 passed; pnpm lint and pnpm lint:knip pass"
       ]
     }
   }
