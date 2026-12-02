@@ -279,8 +279,10 @@ This model protects what gets published as `@gcmdev/faxios` on npm. A successful
                                             │             │ artifact     │
                                             │  publish (npm-publish env, │
                                             │  OIDC, no checkout):       │
-                                            │  • check sha256, name,     │
-                                            │      version, LICENSE      │
+                                            │  • check one file, sha256, │
+                                            │      name, version,        │
+                                            │      LICENSE, no catalog:/ │
+                                            │      workspace: specs      │
                                             │  • npm publish <tarball>   │
                                             │      --provenance          │
                                             │                            │
